@@ -1,247 +1,124 @@
 # BoulderLog
 
-**BoulderLog** is a Progressive Web App (PWA) designed for logging bouldering training sessions and analyzing climbing progress over time.
+Mobilna aplikacja webowa typu Progressive Web App (PWA) do zarządzania treningiem wspinaczkowym (bouldering) i monitorowania progresu.
 
-The application supports both **ON-WALL** (bouldering gym sessions) and **OFF-WALL** (supplementary strength and conditioning training), allowing users to track volume, difficulty, and training trends in a structured way.
+Repozytorium jest częścią pracy dyplomowej inżynierskiej:
 
----
+> **Bartosz Cofalik**, *Mobilna aplikacja webowa typu Progressive Web App do zarządzania treningiem wspinaczkowym i monitorowania progresu*, praca inżynierska napisana pod kierunkiem dr. inż. Pawła Buchwalda, Akademia WSB, kierunek Informatyka, 2026.
 
-## Features
+## Funkcje
 
-### Core Training Features
+- Rejestrowanie sesji **ON-WALL** (bouldering na ściance) i **OFF-WALL** (trening siłowy i uzupełniający).
+- Obsługa wielu skal trudności (Font, V-Scale, kolory, skala liczbowa) i własnych mapowań trudności dla każdej ścianki.
+- Szablony sesji, tygodniowy plan treningowy, biblioteka ćwiczeń i protokołów.
+- Rejestrowanie bólu i urazów wraz ze wskazówkami kontekstowymi.
+- Analityka: poziom wspinaczkowy (najlepsze 20 boulderów z ostatnich 90 dni, minimum 10), strefy rozwoju (komfort, rozwój, limit), objętość według stopni, indeks trudności ścianek, trendy tygodniowe.
+- Import historii boulderów z tekstu (daty w formacie DD.MM.RRRR lub RRRR-MM-DD).
+- Tryb offline: sesja zapisuje się lokalnie w IndexedDB i synchronizuje po odzyskaniu połączenia.
+- Instalacja na telefonie jako PWA, język polski i angielski, motyw jasny i ciemny.
+- Logowanie e-mailem i hasłem oraz przez Google.
 
-- Logging bouldering sessions with support for multiple grading systems (V-Scale, Font, Colors, Numeric)
-- Managing bouldering gyms with custom grade mappings
-- Tracking ON-WALL and OFF-WALL training sessions
-- Session templates for quick session creation
-- Weekly training plan management
-- Pain and injury tracking with contextual insights
+## Technologie
 
-### Analytics & Insights
+| Warstwa | Technologie |
+| --- | --- |
+| Interfejs | React 18, TypeScript, Vite 5, Tailwind CSS, komponenty shadcn/ui (Radix UI), React Router |
+| Dane po stronie klienta | TanStack Query, IndexedDB (tryb offline), i18next, Recharts |
+| Backend | Supabase: PostgreSQL z Row-Level Security, uwierzytelnianie, funkcja RPC `save_completed_session` |
+| PWA | Własny Service Worker budowany z `src/service-worker.js` przez wtyczkę `scripts/pwa.ts` |
+| Testy | Vitest, React Testing Library, PGlite, fake-indexeddb |
+| Wdrożenie | Vercel (frontend), Supabase (baza), GitHub Actions (migracje) |
 
-- **User Level Computation**: Calculates climbing level based on best 20 boulders from last 90 days (minimum 10 required)
-- **Development Zones**: Classifies climbs into Comfort, Growth, and Limit zones relative to user ability
-- **Volume by Grade**: Aggregated boulder counts by grade with duplicate prevention
-- **Gym Difficulty Index**: Compares gym difficulty relative to user's climbing baseline
-- **Weekly Trends**: Session counts, boulder volume, and pain markers over time
-- **Training Balance**: Correlation analysis between ON-WALL and OFF-WALL sessions
+## Struktura repozytorium
 
-### Data Management
+```
+src/
+  pages/            widoki aplikacji (sesje, analityka, ścianki, szablony, plan...)
+  components/       komponenty wielokrotnego użytku (ui/ to komponenty shadcn/ui)
+  contexts/         stan logowania, aktywnej sesji i motywu
+  hooks/            m.in. zapis offline i odtwarzanie sesji
+  lib/              logika domenowa: analityka, poziom użytkownika, import, synchronizacja
+  integrations/     klient Supabase i typy bazy danych
+  i18n/             tłumaczenia PL i EN
+  test/             testy automatyczne
+supabase/
+  baseline/         schemat bazowy (pierwsza migracja projektu)
+  migrations/       kolejne migracje SQL
+scripts/pwa.ts      generowanie Service Workera przy budowaniu
+docs/testing/       plan i wyniki testów automatycznych (rozdział 4 pracy)
+```
 
-- **Boulder History Import**: Import historical climbing data via free-text parser (DD.MM.YYYY or YYYY-MM-DD formats)
-- **Grade Mapping Health**: Diagnostic tools for verifying gym grade configurations
-- **Session Lifecycle**: Strict status management (draft → active → completed/discarded)
+## Uruchomienie lokalne
 
-### User Experience
-
-- Progressive Web App (installable on mobile devices)
-- Online-first application with offline support
-- Multi-language support (English, Polish)
-- Dark/Light theme support
-- Real-time session persistence and recovery
-
----
-
-## Technology Stack
-
-### Frontend
-
-- React 18
-- TypeScript
-- Vite
-- Tailwind CSS
-- shadcn/ui components
-- TanStack Query (React Query)
-- i18next (internationalization)
-- Recharts (data visualization)
-
-### Backend
-
-- Supabase (Backend-as-a-Service)
-  - PostgreSQL database with Row-Level Security
-  - Authentication
-  - Edge Functions
-  - Real-time subscriptions
-
-### Testing
-
-- Vitest
-- React Testing Library
-- 150+ unit tests covering analytics, import, and session logic
-
-### Hosting
-
-- Frontend: Lovable / Vercel
-- Backend & Database: Supabase
-
----
-
-## Architecture Overview
-
-- The application is implemented as a client-side web application.
-- Core business logic and training analyses are performed on the client side.
-- Supabase is used for data persistence, authentication, and secure data access.
-- Pre-computed aggregates (weekly summaries, zone summaries) are stored on session completion for performance.
-- The system is designed for a small number of users (1–3), focusing on simplicity and maintainability.
-
-### Key Data Models
-
-| Table | Purpose |
-|-------|---------|
-| `sessions` | Training sessions with lifecycle status |
-| `boulder_logs` | Individual climb records with grade and count |
-| `gyms` | User-defined climbing gyms |
-| `gym_grade_mappings` | Grade-to-difficulty mappings per gym |
-| `weekly_aggregates` | Pre-computed weekly statistics |
-| `session_zone_summaries` | Pre-computed development zone percentages |
-| `templates` | Reusable session templates |
-| `weekly_plans` | Weekly training schedules |
-
----
-
-## Installation & Development
-
-### Prerequisites
-
-- Node.js (LTS recommended)
-- Bun / npm / yarn / pnpm
-- Supabase project (URL + anon key)
-
-### Setup
-
-1. Clone the repository:
-
-   ```bash
-   git clone https://github.com/your-username/boulderlog.git
-   cd boulderlog
-   ```
-
-2. Install dependencies:
-
-   ```bash
-   bun install
-   # or npm install
-   ```
-
-3. Create environment variables:
-
-   ```bash
-   cp .env.example .env.local
-   ```
-
-4. Fill in Supabase credentials:
-
-   ```
-   VITE_SUPABASE_URL=your_supabase_url
-   VITE_SUPABASE_PUBLISHABLE_KEY=your_supabase_anon_key
-   ```
-
-5. Run the development server:
-
-   ```bash
-   bun run dev
-   # or npm run dev
-   ```
-
-### Running Tests
+Wymagania: Node.js 22 lub nowszy, npm oraz projekt Supabase (adres URL i klucz publikowalny).
 
 ```bash
-bun run test
-# or npm run test
+git clone https://github.com/Cofalpraca/boulderlog.git
+cd boulderlog
+npm ci
+cp .env.example .env.local   # uzupełnij adres i klucz projektu Supabase
+npm run dev                  # http://localhost:8080
 ```
 
----
+Zmienne środowiskowe:
 
-## Progressive Web App (PWA)
+| Zmienna | Opis |
+| --- | --- |
+| `VITE_SUPABASE_URL` | Adres projektu Supabase |
+| `VITE_SUPABASE_PUBLISHABLE_KEY` | Klucz publikowalny (anon). Trafia do przeglądarki, więc nie jest tajny; dostęp do danych chronią polityki RLS. |
 
-BoulderLog can be installed on mobile devices:
+Pozostałe polecenia:
 
-- **Android**: Open the app in Chrome → Add to Home Screen
-- **iOS**: Open the app in Safari → Add to Home Screen
-
-The application runs in full-screen mode and supports offline session creation with automatic sync.
-
-The production build generates `dist/sw.js` from `src/service-worker.js` and
-precaches the emitted application assets. Service worker registration is disabled
-in development. PWA icons are tracked in `public/`; on Windows they can be
-regenerated from the existing favicon with `powershell -File scripts/generate-pwa-icons.ps1`.
-
-Offline sessions stay local while active. Completion saves metadata and all logs
-or exercises/sets in one IndexedDB transaction. Synchronization uses the
-`save_completed_session` RPC, which writes the complete session in one PostgreSQL
-transaction and deduplicates retries by `(user_id, offline_id)`. Local data is
-removed only after the RPC confirms success.
-
-Apply `supabase/migrations/20261025120000_atomic_session_save.sql` before deploying
-the updated frontend. It also provides the transaction used to complete online
-OFF-WALL sessions. The existing Supabase migrations workflow applies it on main.
-
-Regression coverage is included in `npm test`: PostgreSQL transaction rollback,
-RLS/ownership checks (PGlite with an isolated schema and the real lifecycle trigger
-and RPC migration), IndexedDB failures and retry, strength completion UI, and the
-generated production worker running against a simulated network/cache. These
-tests do not connect to or modify the production Supabase project.
-
----
-
-## Database
-
-The database schema is based on a relational data model designed specifically for training analysis.
-
-Key concepts:
-
-- Training sessions with strict lifecycle (draft → active → completed)
-- Bouldering logs with flexible grading systems
-- Gyms with custom difficulty mappings (V-Scale, Font normalization)
-- Aggregated analytical data (training zones, difficulty profiles, weekly summaries)
-- Row-Level Security (RLS) policies for data isolation
-- Cascading deletes for referential integrity
-
-Database schema and migrations are managed within the Supabase environment.
-
----
-
-## Deployment
-
-- The frontend is automatically deployed via Lovable/Vercel.
-- Each pull request generates a preview deployment.
-- Production deployment is triggered on merge to the main branch.
-- Database migrations are applied via Supabase migration workflow.
-
----
-
-## Project Status
-
-This project is under active development and is intended primarily as:
-
-- an individual training tool,
-- a learning project,
-- and an academic engineering project.
-
----
-
-## License
-
+```bash
+npm run build     # wersja produkcyjna w dist/ (razem z dist/sw.js)
+npm run preview   # podgląd wersji produkcyjnej
+npm test          # testy automatyczne
+npm run lint      # analiza statyczna ESLint
 ```
-MIT License
 
-Copyright (c) 2026 BoulderLog
+## Baza danych
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+Schemat tworzą dwa katalogi:
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+- `supabase/baseline/20260118151939_init_schema.sql`: schemat bazowy (typy, 16 tabel, polityki RLS, funkcje i wyzwalacze),
+- `supabase/migrations/`: późniejsze zmiany, m.in. cykl życia sesji, agregaty tygodniowe, pamięć podręczna poziomu użytkownika i atomowy zapis sesji (`save_completed_session`).
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+Postawienie bazy od zera na nowym projekcie Supabase (Supabase CLI):
+
+```bash
+supabase link --project-ref <id_projektu>
+psql "<connection_string_projektu>" -f supabase/baseline/20260118151939_init_schema.sql
+supabase db push
 ```
+
+Schemat bazowy leży poza `supabase/migrations`, ponieważ produkcyjna baza ma go już zastosowanego. Po zmianie plików w `supabase/migrations` na gałęzi `main` workflow `.github/workflows/supabase-migrations.yml` stosuje nowe migracje w produkcyjnym projekcie (wymaga sekretów `SUPABASE_ACCESS_TOKEN`, `SUPABASE_PROJECT_REF` i `SUPABASE_DB_PASSWORD`).
+
+Najważniejsze tabele:
+
+| Tabela | Zawartość |
+| --- | --- |
+| `sessions` | sesje treningowe ze statusem (draft, active, completed, discarded) |
+| `boulder_logs` | przejścia boulderów (stopień, skala, liczba, notatki) |
+| `session_items`, `session_sets` | ćwiczenia i serie sesji OFF-WALL |
+| `gyms`, `gym_grade_mappings` | ścianki i mapowania ich stopni na wspólną skalę |
+| `templates`, `template_items` | szablony sesji |
+| `weekly_plans`, `planned_sessions` | plan tygodniowy |
+| `weekly_aggregates`, `session_zone_summaries`, `user_level_cache` | dane wyliczane przy zakończeniu sesji |
+
+## Tryb offline i PWA
+
+Aplikację można zainstalować na telefonie: w Chrome na Androidzie przez „Dodaj do ekranu głównego”, a w Safari na iOS przez „Udostępnij”, potem „Do ekranu początkowego”.
+
+Sesja rozpoczęta bez sieci jest przechowywana w IndexedDB. Po zakończeniu sesji jej dane i wszystkie wpisy zapisują się w jednej transakcji IndexedDB. Synchronizacja wywołuje funkcję `save_completed_session`, która zapisuje całą sesję w jednej transakcji PostgreSQL i pomija powtórzenia dzięki kluczowi `(user_id, offline_id)`. Dane lokalne są usuwane dopiero po potwierdzeniu zapisu przez serwer.
+
+Service Worker powstaje tylko przy budowaniu wersji produkcyjnej. W trybie deweloperskim nie jest rejestrowany.
+
+## Testy
+
+`npm test` uruchamia 292 testy automatyczne w 22 plikach. Obejmują algorytmy analityczne, funkcje aplikacji, integralność danych i RLS (PGlite z rzeczywistą funkcją i wyzwalaczem), synchronizację offline (fake-indexeddb) oraz zbudowany Service Worker. Testy nie łączą się z produkcyjnym projektem Supabase.
+
+Plan, wyniki i surowe dane przebiegu z 6 grudnia 2026 r. opisanego w pracy znajdują się w [docs/testing](docs/testing/README.md).
+
+## Licencja
+
+[MIT](LICENSE)
