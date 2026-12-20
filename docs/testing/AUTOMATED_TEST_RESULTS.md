@@ -48,7 +48,6 @@ Zaliczenie asercji nie zmienia wyniku linta. Błąd buildu lub hooka pliku równ
 | T3: Baza danych, integralność i bezpieczeństwo | 13 | 13 | 0 | 0 | 0 | 13 | 100,00% |
 | T4: IndexedDB i synchronizacja offline | 14 | 14 | 0 | 0 | 0 | 14 | 100,00% |
 | T5: PWA, Service Worker i konfiguracja produkcyjna | 6 | 6 | 0 | 0 | 0 | 6 | 100,00% |
-| T6: Testy manualne i rzeczywiste treningi | 0 | 0 | 0 | 0 | 0 | 0 | nie dotyczy |
 
 Ogółem: 292 przypadków; PASS=292, FAIL=0, SKIP=0, NOT_RUN=0; powodzenie wykonanych: 100,00%. Plików testowych: 22.
 
