@@ -21,6 +21,7 @@ import { hasPainInPeriod, generatePainInsights, type SessionWithPain } from '@/l
 import { useToast } from '@/hooks/use-toast';
 import type { Database } from '@/integrations/supabase/types';
 type GradeMapping = Database['public']['Tables']['gym_grade_mappings']['Row'];
+type SessionZoneSummary = Database['public']['Tables']['session_zone_summaries']['Row'];
 const ZONE_COLORS = {
   comfort: 'hsl(142, 76%, 46%)',
   growth: 'hsl(47, 95%, 53%)',
@@ -304,9 +305,9 @@ export default function Analytics() {
     const zone = s.session_zone_summaries;
     if (zone && typeof zone === 'object' && !Array.isArray(zone)) {
       const sessionBoulders = s.boulder_logs?.reduce((sum, l) => sum + l.count, 0) || 1;
-      acc.comfort += ((zone as any).comfort_pct || 0) * sessionBoulders / 100;
-      acc.growth += ((zone as any).growth_pct || 0) * sessionBoulders / 100;
-      acc.limit += ((zone as any).limit_pct || 0) * sessionBoulders / 100;
+      acc.comfort += ((zone as SessionZoneSummary).comfort_pct || 0) * sessionBoulders / 100;
+      acc.growth += ((zone as SessionZoneSummary).growth_pct || 0) * sessionBoulders / 100;
+      acc.limit += ((zone as SessionZoneSummary).limit_pct || 0) * sessionBoulders / 100;
       acc.total += sessionBoulders;
     } else if (Array.isArray(zone) && zone[0]) {
       const z = zone[0];

@@ -40,7 +40,7 @@ if (args[0] === '--render') {
   const directory = join(history, runId);
   mkdirSync(directory); // Refuse to overwrite a previous run.
   const sourcePaths = ['src', 'scripts', 'supabase/migrations', 'public'].flatMap(path => walk(join(root, path)));
-  sourcePaths.push(...['package.json', 'package-lock.json', 'vitest.config.ts', 'vite.config.ts', 'eslint.config.js'].map(path => join(root, path)));
+  sourcePaths.push(...['package.json', 'package-lock.json', 'vitest.config.ts', 'vite.config.ts', 'tailwind.config.ts', 'eslint.config.js'].map(path => join(root, path)));
   for (const name of ['test-catalog.json', 'manual-results.json']) if (existsSync(join(docs, name))) sourcePaths.push(join(docs, name));
   const manifest = Object.fromEntries(sourcePaths.sort().map(path => [slash(relative(root, path)), sha256(readFileSync(path))]));
   json(join(directory, 'source-manifest.json'), manifest);
@@ -64,7 +64,7 @@ if (args[0] === '--render') {
   json(join(directory, 'metadata.json'), metadata);
   json(join(directory, 'manual-results.json'), existsSync(manualPath) ? readJson(manualPath) : []);
   for (const source of [...inventory.files, ...walk(join(root, 'scripts/testing')).map(path => slash(relative(root, path))),
-    'scripts/testing-report.mjs', 'package.json', 'package-lock.json', 'vitest.config.ts', 'vite.config.ts', 'eslint.config.js',
+    'scripts/testing-report.mjs', 'package.json', 'package-lock.json', 'vitest.config.ts', 'vite.config.ts', 'tailwind.config.ts', 'eslint.config.js',
     'docs/testing/test-catalog.json']) {
     const target = join(directory, 'input-sources', source);
     mkdirSync(dirname(target), { recursive: true });

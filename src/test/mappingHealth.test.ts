@@ -57,7 +57,7 @@ describe('Mapping Health Computation', () => {
 
     it('should handle empty boulder logs', () => {
       const boulderLogs: { grade_raw: string; count: number }[] = [];
-      const mappings: any[] = [];
+      const mappings: Parameters<typeof analyzeGymMappingHealth>[3] = [];
 
       const result = analyzeGymMappingHealth(mockGymId, mockGymName, boulderLogs, mappings);
 
@@ -71,7 +71,7 @@ describe('Mapping Health Computation', () => {
         { grade_raw: '6a', count: 5 }, // Valid Font grade
         { grade_raw: '7b+', count: 3 }, // Valid Font grade
       ];
-      const mappings: any[] = []; // No gym-specific mappings
+      const mappings: Parameters<typeof analyzeGymMappingHealth>[3] = []; // No gym-specific mappings
 
       const result = analyzeGymMappingHealth(mockGymId, mockGymName, boulderLogs, mappings);
 
@@ -84,7 +84,7 @@ describe('Mapping Health Computation', () => {
         { grade_raw: 'V4', count: 5 },
         { grade_raw: 'V7', count: 3 },
       ];
-      const mappings: any[] = [];
+      const mappings: Parameters<typeof analyzeGymMappingHealth>[3] = [];
 
       const result = analyzeGymMappingHealth(mockGymId, mockGymName, boulderLogs, mappings);
 
@@ -98,7 +98,7 @@ describe('Mapping Health Computation', () => {
         { grade_raw: 'B', count: 10 },
         { grade_raw: 'C', count: 5 },
       ];
-      const mappings: any[] = [];
+      const mappings: Parameters<typeof analyzeGymMappingHealth>[3] = [];
 
       const result = analyzeGymMappingHealth(mockGymId, mockGymName, boulderLogs, mappings);
 

@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "runId": "2026-12-06T09-48-13-748Z_56f83bb5",
+  "startedAt": "2026-12-06T09:48:13.748Z",
+  "timezone": "Europe/Warsaw",
+  "commit": "56f83bb5f8d84d643032eb2c44bc78faf556803f",
+  "branch": "main",
+  "gitStatusBeforeRun": "M  .gitignore\n M scripts/testing-report.mjs\n M src/components/ui/command.tsx\n M src/components/ui/textarea.tsx\n M src/pages/Analytics.tsx\n M src/test/mappingHealth.test.ts\n M src/test/toast.test.ts\n M tailwind.config.ts",
+  "node": "v22.14.0",
+  "npm": "npm/10.9.2 node/v22.14.0 win32 x64 workspaces/false",
+  "system": {
+    "platform": "win32",
+    "release": "10.0.26300",
+    "architecture": "x64",
+    "logicalCpus": 16,
+    "totalMemoryBytes": 17042837504
+  },
+  "versions": {
+    "vitest": "3.2.4",
+    "vite": "5.4.19",
+    "jsdom": "20.0.3",
+    "@testing-library/react": "16.3.1",
+    "@electric-sql/pglite": "0.5.11",
+    "fake-indexeddb": "6.2.6",
+    "typescript": "5.8.3",
+    "eslint": "9.32.0"
+  },
+  "testEnvironment": {
+    "default": "jsdom",
+    "overrides": "node dla atomicSessionSave.test.ts i pwa.test.ts",
+    "database": "PGlite; izolowany schemat testowy, lokalny PostgreSQL/WASM, testowe role RLS",
+    "indexedDB": "fake-indexeddb; bez rzeczywistej przeglądarki",
+    "serviceWorker": "node:vm; symulowane CacheStorage i sieć"
+  },
+  "sourceManifestHash": "b4f4556d6152500c71d0c227925d5d67d2e5aa831d40dd09a4b6273db70f785b",
+  "commands": [
+    {
+      "name": "test",
+      "command": "npm test -- --reporter=default --reporter=json --outputFile.json=<przebieg>/vitest-results.json --includeTaskLocation",
+      "argv": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\Program Files\\nodejs\\node_modules\\npm\\bin\\npm-cli.js",
+        "test",
+        "--",
+        "--reporter=default",
+        "--reporter=json",
+        "--outputFile.json=docs/testing/history/2026-12-06T09-48-13-748Z_56f83bb5/vitest-results.json",
+        "--includeTaskLocation"
+      ],
+      "startedAt": "2026-12-06T09:48:14.934Z",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "finishedAt": "2026-12-06T09:48:55.730Z",
+      "durationMs": 40796
+    },
+    {
+      "name": "build",
+      "command": "npm run build",
+      "argv": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\Program Files\\nodejs\\node_modules\\npm\\bin\\npm-cli.js",
+        "run",
+        "build"
+      ],
+      "startedAt": "2026-12-06T09:48:55.733Z",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "finishedAt": "2026-12-06T09:49:13.117Z",
+      "durationMs": 17384
+    },
+    {
+      "name": "lint",
+      "command": "npm run lint",
+      "argv": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\Program Files\\nodejs\\node_modules\\npm\\bin\\npm-cli.js",
+        "run",
+        "lint"
+      ],
+      "startedAt": "2026-12-06T09:49:13.120Z",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "finishedAt": "2026-12-06T09:49:22.388Z",
+      "durationMs": 9268
+    }
+  ],
+  "commandEnvironment": {
+    "NO_COLOR": "1",
+    "FORCE_COLOR": "0"
+  },
+  "hostTimezone": "Europe/Warsaw",
+  "npmVersion": "10.9.2",
+  "finishedAt": "2026-12-06T09:49:22.392Z"
+}

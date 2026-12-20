@@ -1,6 +1,6 @@
 # Podsumowanie testowania i ograniczenia
 
-Przebieg: 2026-10-25T16-12-49-169Z_7cf8db65. Data: niedziela, 25 października 2026 17:12:49 CET. Commit bazowy: `7cf8db659eb627a0e2a3014c2a3ad50d1e5875e0`.
+Przebieg: 2026-12-06T09-48-13-748Z_56f83bb5. Data: niedziela, 6 grudnia 2026 10:48:13 CET. Commit bazowy: `56f83bb5f8d84d643032eb2c44bc78faf556803f`.
 
 ## Zestawienie kategorii
 
@@ -30,13 +30,13 @@ Test komponentowy działa w jsdom, nie na fizycznym urządzeniu. Test integracyj
 
 | Kontrola | Polecenie | Status | Kod | Czas [ms] | Początek UTC |
 | --- | --- | --- | --- | --- | --- |
-| CTRL-TEST | npm test -- --reporter=default --reporter=json --outputFile.json=<przebieg>/vitest-results.json --includeTaskLocation | PASS | 0 | 24805 | 2026-10-25T16:12:49.982Z |
-| CTRL-BUILD | npm run build | PASS | 0 | 14314 | 2026-10-25T16:13:14.789Z |
-| CTRL-LINT | npm run lint | FAIL | 1 | 6003 | 2026-10-25T16:13:29.105Z |
+| CTRL-TEST | npm test -- --reporter=default --reporter=json --outputFile.json=<przebieg>/vitest-results.json --includeTaskLocation | PASS | 0 | 40796 | 2026-12-06T09:48:14.934Z |
+| CTRL-BUILD | npm run build | PASS | 0 | 17384 | 2026-12-06T09:48:55.733Z |
+| CTRL-LINT | npm run lint | PASS | 0 | 9268 | 2026-12-06T09:49:13.120Z |
 
 ## Zidentyfikowane problemy i granice wnioskowania
 
-- Wynik linta: FAIL; 11 błędów i 12 ostrzeżeń. Nie zmieniano logiki ani istniejących testów w celu wymuszenia PASS.
+- Wynik linta: PASS; 0 błędów i 12 ostrzeżeń. Nie zmieniano logiki ani istniejących testów w celu wymuszenia PASS.
 - auth.test.ts sprawdza lokalne deklaracje i mock nawigacji; nie wykonuje rzeczywistego logowania ani ochrony tras.
 - templates.test.ts i listPager.test.ts sprawdzają kopie logiki. Zmiana produkcyjnej implementacji może nie spowodować ich niepowodzenia.
 - sessionPersistence.test.ts używa mocka localStorage bez rzeczywistej nawigacji. Test braku śladów enumeruje obiekt metod mocka, a nie jego wewnętrzny magazyn; test zakończenia nie sprawdza zapisu do bazy.
@@ -52,7 +52,7 @@ Test komponentowy działa w jsdom, nie na fizycznym urządzeniu. Test integracyj
 
 Inwentaryzacja, klucze pełnych nazw, liczba przypadków i katalog są zgodne. Nie pominięto istniejących przypadków.
 
-Każdy przebieg zachowuje surowy JSON, wyjścia poleceń, metadane, inwentaryzację i manifest SHA-256. Raporty oraz snapshot wyników ręcznych są przechowywane w history/2026-10-25T16-12-49-169Z_7cf8db65/. Plik LATEST_RUN.txt wskazuje bieżący przebieg; historia nie jest nadpisywana. Zmiana commita, zależności, systemu, czasu lub niezatwierdzonych plików może zmienić wynik.
+Każdy przebieg zachowuje surowy JSON, wyjścia poleceń, metadane, inwentaryzację i manifest SHA-256. Raporty oraz snapshot wyników ręcznych są przechowywane w history/2026-12-06T09-48-13-748Z_56f83bb5/. Plik LATEST_RUN.txt wskazuje bieżący przebieg; historia nie jest nadpisywana. Zmiana commita, zależności, systemu, czasu lub niezatwierdzonych plików może zmienić wynik.
 
 ## Wniosek do rozdziału 4
 

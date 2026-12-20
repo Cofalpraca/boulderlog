@@ -31,7 +31,7 @@ describe('Toast System', () => {
 
   describe('Toast reducer', () => {
     it('should limit toasts to TOAST_LIMIT', () => {
-      let state = { toasts: [] as any[] };
+      let state: Parameters<typeof reducer>[0] = { toasts: [] };
       
       // Add multiple toasts
       for (let i = 0; i < 5; i++) {

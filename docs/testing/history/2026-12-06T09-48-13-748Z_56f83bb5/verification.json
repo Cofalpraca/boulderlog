@@ -1,0 +1,10 @@
+{
+  "verifiedAt": "2026-12-20T11:13:46.420Z",
+  "runId": "2026-12-06T09-48-13-748Z_56f83bb5",
+  "automaticCasesVerified": 292,
+  "manualProtocolsVerified": 36,
+  "controls": 3,
+  "archivesVerified": 4,
+  "status": "PASS",
+  "scope": "Spójność i integralność dokumentacji; nie jest ponownym wykonaniem testów aplikacji ani manualnych."
+}
